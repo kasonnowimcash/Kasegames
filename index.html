@@ -38,6 +38,7 @@ header {
     border-bottom: 3px solid var(--main);
 }
 
+/* TACO LOGO */
 .logo {
     display: block;
     width: 65px;
@@ -222,13 +223,8 @@ footer {
 
 <header>
 
-    <!-- LOGO -->
-    <img
-        src="./tacologo.png"
-        class="logo"
-        alt="Taco Games Logo"
-        onerror="this.style.display='none'"
-    >
+    <!-- TACO LOGO -->
+    <img src="./tacologo.png" class="logo" alt="Taco Games Logo">
 
     <div class="header-right">
         <button class="header-button" onclick="toggleColors()">
@@ -242,7 +238,7 @@ footer {
 
     <section class="welcome">
         <h1>Welcome to Taco Games!</h1>
-        <p>Pick a game and start playing.</p>
+        <p>porky pig (aka jonathon is a #1 crashout!!😂😂😂)</p>
     </section>
 
     <h2 class="section-title">🎮 Games</h2>
@@ -250,16 +246,16 @@ footer {
     <div class="games">
 
         <a href="game1.html" class="game">
-            <div class="game-image">🎮</div>
+            <div class="game-image">🏀</div>
             <div class="game-info">
-                <h3>Game 1</h3>
+                <h3>Basket Random</h3>
             </div>
         </a>
 
         <a href="game2.html" class="game">
-            <div class="game-image">🕹️</div>
+            <div class="game-image">🛒</div>
             <div class="game-info">
-                <h3>Game 2</h3>
+                <h3>Smashy Carts</h3>
             </div>
         </a>
 
@@ -332,7 +328,6 @@ const colorGrid = document.getElementById("colorGrid");
 
 function applyColor(color) {
     root.style.setProperty("--main", color);
-
     root.style.setProperty("--background", shadeColor(color,-48));
     root.style.setProperty("--panel", shadeColor(color,-65));
     root.style.setProperty("--tile", shadeColor(color,-25));
