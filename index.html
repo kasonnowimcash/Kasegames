@@ -28,8 +28,6 @@ body {
     min-height: 100vh;
 }
 
-/* HEADER */
-
 header {
     height: 85px;
     background: var(--panel);
@@ -41,6 +39,7 @@ header {
 }
 
 .logo {
+    display: block;
     width: 65px;
     height: 65px;
     object-fit: contain;
@@ -66,8 +65,6 @@ header {
     filter: brightness(1.2);
 }
 
-/* MAIN */
-
 main {
     padding: 30px;
     max-width: 1200px;
@@ -90,8 +87,6 @@ main {
 .welcome p {
     color: #d7c8bd;
 }
-
-/* GAME GRID */
 
 .section-title {
     font-size: 21px;
@@ -138,8 +133,6 @@ main {
 .game-info h3 {
     font-size: 16px;
 }
-
-/* COLOR SETTINGS */
 
 .color-panel {
     display: none;
@@ -202,8 +195,6 @@ main {
     font-weight: bold;
 }
 
-/* FOOTER */
-
 footer {
     text-align: center;
     padding: 35px;
@@ -230,13 +221,21 @@ footer {
 <body>
 
 <header>
-    <img src="tacologo.png" class="logo" alt="Taco Games">
+
+    <!-- LOGO -->
+    <img
+        src="./tacologo.png"
+        class="logo"
+        alt="Taco Games Logo"
+        onerror="this.style.display='none'"
+    >
 
     <div class="header-right">
         <button class="header-button" onclick="toggleColors()">
             🎨 Colors
         </button>
     </div>
+
 </header>
 
 <main>
@@ -250,22 +249,37 @@ footer {
 
     <div class="games">
 
-        <!-- GAME 1 -->
         <a href="game1.html" class="game">
-            <div class="game-image">
-                🎮
-            </div>
-
+            <div class="game-image">🎮</div>
             <div class="game-info">
                 <h3>Game 1</h3>
+            </div>
+        </a>
+
+        <a href="game2.html" class="game">
+            <div class="game-image">🕹️</div>
+            <div class="game-info">
+                <h3>Game 2</h3>
+            </div>
+        </a>
+
+        <a href="game3.html" class="game">
+            <div class="game-image">🎯</div>
+            <div class="game-info">
+                <h3>Game 3</h3>
+            </div>
+        </a>
+
+        <a href="game4.html" class="game">
+            <div class="game-image">🚀</div>
+            <div class="game-info">
+                <h3>Game 4</h3>
             </div>
         </a>
 
     </div>
 
 </main>
-
-<!-- COLOR PANEL -->
 
 <div class="color-panel" id="colorPanel">
 
@@ -286,35 +300,31 @@ footer {
 
 <script>
 const colors = [
-    {name: "Red", value: "#e53935"},
-    {name: "Dark Red", value: "#8e1717"},
-    {name: "Orange", value: "#f57c00"},
-    {name: "Gold", value: "#d4a017"},
-    {name: "Yellow", value: "#fdd835"},
-
-    {name: "Lime", value: "#9ccc32"},
-    {name: "Green", value: "#43a047"},
-    {name: "Dark Green", value: "#176b37"},
-    {name: "Mint", value: "#42bfa5"},
-    {name: "Cyan", value: "#00acc1"},
-
-    {name: "Sky Blue", value: "#29b6f6"},
-    {name: "Blue", value: "#1e65d6"},
-    {name: "Navy", value: "#283593"},
-    {name: "Purple", value: "#8e24aa"},
-    {name: "Violet", value: "#673ab7"},
-
-    {name: "Pink", value: "#ec407a"},
-    {name: "Rose", value: "#c2185b"},
-    {name: "Brown", value: "#75472e"},
-    {name: "Tan", value: "#b58b61"},
-    {name: "Gray", value: "#757575"},
-
-    {name: "Black", value: "#252525"},
-    {name: "White", value: "#a9a9a9"},
-    {name: "Coral", value: "#ff7043"},
-    {name: "Teal", value: "#00897b"},
-    {name: "Indigo", value: "#3949ab"}
+    {name:"Red",value:"#e53935"},
+    {name:"Dark Red",value:"#8e1717"},
+    {name:"Orange",value:"#f57c00"},
+    {name:"Gold",value:"#d4a017"},
+    {name:"Yellow",value:"#fdd835"},
+    {name:"Lime",value:"#9ccc32"},
+    {name:"Green",value:"#43a047"},
+    {name:"Dark Green",value:"#176b37"},
+    {name:"Mint",value:"#42bfa5"},
+    {name:"Cyan",value:"#00acc1"},
+    {name:"Sky Blue",value:"#29b6f6"},
+    {name:"Blue",value:"#1e65d6"},
+    {name:"Navy",value:"#283593"},
+    {name:"Purple",value:"#8e24aa"},
+    {name:"Violet",value:"#673ab7"},
+    {name:"Pink",value:"#ec407a"},
+    {name:"Rose",value:"#c2185b"},
+    {name:"Brown",value:"#75472e"},
+    {name:"Tan",value:"#b58b61"},
+    {name:"Gray",value:"#757575"},
+    {name:"Black",value:"#252525"},
+    {name:"White",value:"#a9a9a9"},
+    {name:"Coral",value:"#ff7043"},
+    {name:"Teal",value:"#00897b"},
+    {name:"Indigo",value:"#3949ab"}
 ];
 
 const root = document.documentElement;
@@ -323,26 +333,22 @@ const colorGrid = document.getElementById("colorGrid");
 function applyColor(color) {
     root.style.setProperty("--main", color);
 
-    const dark = shadeColor(color, -48);
-    const darker = shadeColor(color, -65);
-    const lighter = shadeColor(color, -25);
+    root.style.setProperty("--background", shadeColor(color,-48));
+    root.style.setProperty("--panel", shadeColor(color,-65));
+    root.style.setProperty("--tile", shadeColor(color,-25));
 
-    root.style.setProperty("--background", darker);
-    root.style.setProperty("--panel", dark);
-    root.style.setProperty("--tile", lighter);
-
-    localStorage.setItem("tacoTheme", color);
+    localStorage.setItem("tacoTheme",color);
 }
 
-function shadeColor(hex, amount) {
-    let num = parseInt(hex.replace("#", ""), 16);
+function shadeColor(hex,amount) {
+    let num = parseInt(hex.replace("#",""),16);
 
-    let r = Math.max(0, Math.min(255, (num >> 16) + amount));
-    let g = Math.max(0, Math.min(255, ((num >> 8) & 255) + amount));
-    let b = Math.max(0, Math.min(255, (num & 255) + amount));
+    let r = Math.max(0,Math.min(255,(num >> 16)+amount));
+    let g = Math.max(0,Math.min(255,((num >> 8)&255)+amount));
+    let b = Math.max(0,Math.min(255,(num&255)+amount));
 
     return "#" + [r,g,b]
-        .map(x => x.toString(16).padStart(2, "0"))
+        .map(x=>x.toString(16).padStart(2,"0"))
         .join("");
 }
 
@@ -352,7 +358,7 @@ colors.forEach(color => {
     button.className = "color-option";
     button.style.background = color.value;
     button.title = color.name;
-    button.setAttribute("aria-label", color.name);
+    button.setAttribute("aria-label",color.name);
 
     button.onclick = () => applyColor(color.value);
 
@@ -370,7 +376,7 @@ function resetColor() {
 
 const savedColor = localStorage.getItem("tacoTheme");
 
-if (savedColor) {
+if(savedColor) {
     applyColor(savedColor);
 }
 </script>
