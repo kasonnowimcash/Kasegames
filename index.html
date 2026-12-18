@@ -1,1 +1,379 @@
-testing testing brother omg
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taco Games</title>
+
+<style>
+:root {
+    --main: #75472e;
+    --background: #352319;
+    --panel: #493020;
+    --tile: #60402d;
+    --text: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    height: 85px;
+    background: var(--panel);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 3px solid var(--main);
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.header-right {
+    display: flex;
+    gap: 12px;
+}
+
+.header-button {
+    background: var(--main);
+    border: none;
+    color: white;
+    padding: 12px 19px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.header-button:hover {
+    filter: brightness(1.2);
+}
+
+/* MAIN */
+
+main {
+    padding: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.welcome {
+    background: var(--panel);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    border-left: 5px solid var(--main);
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #d7c8bd;
+}
+
+/* GAME GRID */
+
+.section-title {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 185px));
+    gap: 20px;
+}
+
+.game {
+    background: var(--tile);
+    border: 2px solid var(--main);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.2s;
+    color: white;
+    text-decoration: none;
+}
+
+.game:hover {
+    transform: translateY(-5px);
+    filter: brightness(1.15);
+}
+
+.game-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+}
+
+.game-info {
+    padding: 13px;
+    text-align: center;
+}
+
+.game-info h3 {
+    font-size: 16px;
+}
+
+/* COLOR SETTINGS */
+
+.color-panel {
+    display: none;
+    position: fixed;
+    top: 95px;
+    right: 20px;
+    width: 290px;
+    max-height: 75vh;
+    overflow-y: auto;
+    background: var(--panel);
+    border: 2px solid var(--main);
+    border-radius: 13px;
+    padding: 20px;
+    z-index: 100;
+    box-shadow: 0 8px 30px #0008;
+}
+
+.color-panel.active {
+    display: block;
+}
+
+.color-panel h2 {
+    margin-bottom: 8px;
+}
+
+.color-panel p {
+    color: #d7c8bd;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.color-option {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    border: 2px solid #ffffff55;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.color-option:hover {
+    transform: scale(1.12);
+}
+
+.reset-color {
+    width: 100%;
+    margin-top: 18px;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background: var(--main);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #b9a79a;
+    font-size: 13px;
+}
+
+@media(max-width: 550px) {
+    header {
+        padding: 0 15px;
+    }
+
+    main {
+        padding: 20px 15px;
+    }
+
+    .games {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="tacologo.png" class="logo" alt="Taco Games">
+
+    <div class="header-right">
+        <button class="header-button" onclick="toggleColors()">
+            🎨 Colors
+        </button>
+    </div>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h1>Welcome to Taco Games!</h1>
+        <p>Pick a game and start playing.</p>
+    </section>
+
+    <h2 class="section-title">🎮 Games</h2>
+
+    <div class="games">
+
+        <!-- GAME 1 -->
+        <a href="game1.html" class="game">
+            <div class="game-image">
+                🎮
+            </div>
+
+            <div class="game-info">
+                <h3>Game 1</h3>
+            </div>
+        </a>
+
+    </div>
+
+</main>
+
+<!-- COLOR PANEL -->
+
+<div class="color-panel" id="colorPanel">
+
+    <h2>🎨 Customize Colors</h2>
+    <p>Choose a color for your website theme.</p>
+
+    <div class="color-grid" id="colorGrid"></div>
+
+    <button class="reset-color" onclick="resetColor()">
+        Reset to Brown
+    </button>
+
+</div>
+
+<footer>
+    Taco Games
+</footer>
+
+<script>
+const colors = [
+    {name: "Red", value: "#e53935"},
+    {name: "Dark Red", value: "#8e1717"},
+    {name: "Orange", value: "#f57c00"},
+    {name: "Gold", value: "#d4a017"},
+    {name: "Yellow", value: "#fdd835"},
+
+    {name: "Lime", value: "#9ccc32"},
+    {name: "Green", value: "#43a047"},
+    {name: "Dark Green", value: "#176b37"},
+    {name: "Mint", value: "#42bfa5"},
+    {name: "Cyan", value: "#00acc1"},
+
+    {name: "Sky Blue", value: "#29b6f6"},
+    {name: "Blue", value: "#1e65d6"},
+    {name: "Navy", value: "#283593"},
+    {name: "Purple", value: "#8e24aa"},
+    {name: "Violet", value: "#673ab7"},
+
+    {name: "Pink", value: "#ec407a"},
+    {name: "Rose", value: "#c2185b"},
+    {name: "Brown", value: "#75472e"},
+    {name: "Tan", value: "#b58b61"},
+    {name: "Gray", value: "#757575"},
+
+    {name: "Black", value: "#252525"},
+    {name: "White", value: "#a9a9a9"},
+    {name: "Coral", value: "#ff7043"},
+    {name: "Teal", value: "#00897b"},
+    {name: "Indigo", value: "#3949ab"}
+];
+
+const root = document.documentElement;
+const colorGrid = document.getElementById("colorGrid");
+
+function applyColor(color) {
+    root.style.setProperty("--main", color);
+
+    const dark = shadeColor(color, -48);
+    const darker = shadeColor(color, -65);
+    const lighter = shadeColor(color, -25);
+
+    root.style.setProperty("--background", darker);
+    root.style.setProperty("--panel", dark);
+    root.style.setProperty("--tile", lighter);
+
+    localStorage.setItem("tacoTheme", color);
+}
+
+function shadeColor(hex, amount) {
+    let num = parseInt(hex.replace("#", ""), 16);
+
+    let r = Math.max(0, Math.min(255, (num >> 16) + amount));
+    let g = Math.max(0, Math.min(255, ((num >> 8) & 255) + amount));
+    let b = Math.max(0, Math.min(255, (num & 255) + amount));
+
+    return "#" + [r,g,b]
+        .map(x => x.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+colors.forEach(color => {
+    const button = document.createElement("button");
+
+    button.className = "color-option";
+    button.style.background = color.value;
+    button.title = color.name;
+    button.setAttribute("aria-label", color.name);
+
+    button.onclick = () => applyColor(color.value);
+
+    colorGrid.appendChild(button);
+});
+
+function toggleColors() {
+    document.getElementById("colorPanel")
+        .classList.toggle("active");
+}
+
+function resetColor() {
+    applyColor("#75472e");
+}
+
+const savedColor = localStorage.getItem("tacoTheme");
+
+if (savedColor) {
+    applyColor(savedColor);
+}
+</script>
+
+</body>
+</html>
